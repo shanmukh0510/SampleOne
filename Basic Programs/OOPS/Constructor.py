@@ -1,5 +1,5 @@
 
-# Construtcor
+# Constructor
 # class Person:
 #     def __init__(self):
 #         self.x = 10
@@ -7,7 +7,7 @@
 # p = Person()
 # print(p.x)
 
-class Animal: #class is blue print
+class Animal: #class is blueprint
        def __init__(self): #initalization method
            self.x=10
 p=Animal()  #object creation
@@ -26,23 +26,23 @@ print(obj.b)
 # Parametrized constructor
 
 class Student:
-     def __init__(self,Name,Age):
-         self.Name=Name
-         self.Age=Age
+     def __init__(self,name,age):
+         self.name=name
+         self.age=age
 obj=Student("Hari","20")
-print(obj.Name)
-print(obj.Age)
+print(obj.name)
+print(obj.age)
 
-#Default ARguments
+#Default Arguments
 
 
 class Dog:
-    def __init__(self,Bread="female",Type="puppy"):
-        self.Bread=Bread
-        self.Type=Type
+    def __init__(self,bread="female",type="puppy"):
+        self.bread=bread
+        self.type=type
 obj=Dog()
 obj2=Dog("black","male")
-print(obj.Bread,obj.Type)
-print(obj2.Bread,obj2.Type)
+print(obj.bread,obj.type)
+print(obj2.bread,obj2.type)
 
 #using new ()
