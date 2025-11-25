@@ -1,0 +1,8 @@
+
+numbers = [1,2,3,4,5]
+
+length = len(numbers)
+
+print(length)
+
+print(numbers[1])

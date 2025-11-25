@@ -1,0 +1,314 @@
+#%RAML 1.0
+title: retrieveConsolidatedRoutes
+description: consolidate routes from multiple transport providers.
+
+
+/booking:
+  /{transportType}:
+    uriParameters:
+      transportType:
+        required: true
+        type: string
+        example: bus
+
+    /routes:
+      get:
+        headers:
+          transactionId:
+            required: true
+            type: string
+            example: "hdsfhjdh-jxbv859-sjdf7643-3746bbd"
+        queryParameters:
+          companyName:
+            required: false
+            type: string
+            example: "FastGo"
+          departureLocation:
+            required: false
+            type: string
+            example: "BEN"
+          destinationLocation:
+            required: false
+            type: string
+            example: "SG"
+        responses:
+          200:
+            body:
+              application/json:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    companyCode:
+                      required: true
+                      type: string
+                      example: "TransNational"
+                    originLocation:
+                      type: object
+                      required: true
+                      properties:
+                        locationCode:
+                          required: true
+                          type: string
+                          example: "BEN-SG"
+                        locationDesc:
+                          required: true
+                          type: string
+                          example: "Beauna Vista Singapore"
+                    destinationLocation:
+                      type: object
+                      required: true
+                      properties:
+                        locationCode:
+                          required: true
+                          type: string
+                          example: "KLG-MY"
+                        locationDesc:
+                          required: true
+                          type: string
+                          example: "Klang Malaysia"
+                example:
+                    [
+                      {
+                        "companyCode": "TransNational",
+                        "originLocation": {
+                          "locationCode": "BEN-SG",
+                          "locationDesc": "Beauna Vista Singapore"
+                        },
+                        "destinationLocation": {
+                          "locationCode": "KLG-MY",
+                          "locationDesc": "Klang Malaysia"
+                        }
+                      },
+                        {
+                        "companyCode": "TransNational",
+                        "originLocation": {
+                          "locationCode": "BEN-SG",
+                          "locationDesc": "Beauna Vista Singapore"
+                        },
+                        "destinationLocation": {
+                          "locationCode": "KLG-MY",
+                          "locationDesc": "Klang Malaysia"}}]
+          400:
+            body:
+              application/json:
+                type: object
+                properties:
+                  status:
+                    required: true
+                    type: number
+                    example: 400
+                  message:
+                    required: true
+                    type: string
+                    example: "Error Message"
+                example:
+                  {
+                "status":400,
+                "message":"Bad Request"
+                }
+          404:
+            body:
+              application/json:
+                type: object
+                properties:
+                  status:
+                    required: true
+                    type: number
+                    example: 404
+                  message:
+                    required: true
+                    type: string
+                    example: "Error Message"
+                example:
+                  {
+                    "status": 404,
+                    "message": "Page not found"
+                  }
+          500:
+            body:
+              application/json:
+                type: object
+                properties:
+                  status:
+                    required: true
+                    type: number
+                    example: 500
+                  message:
+                    required: true
+                    type: string
+                    example: "Error Message"
+                example:
+                  {
+                    status: 500,
+                    message: "Critical error"
+                  }
+    /schedules:
+      get:
+        headers:
+          transactionId:
+            required: true
+            type: string
+            example: "hdsfhjdh-jxbv859-sjdf7643-3746bbd"
+
+        queryParameters:
+          companyName:
+            required: false
+            type: string
+            example: "FastGo"
+          departureLocation:
+            required: false
+            type: string
+            example: "BEN"
+          destinationLocation:
+            required: false
+            type: string
+            example: "SG"
+          requestTimeZone:
+            required: false
+            type: string
+            example: "+0800"
+
+        responses:
+          200:
+            body:
+              application/json:
+                type: object
+                properties:
+                  departureSchedules:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        companyName:
+                          required: true
+                          type: string
+                          example: "TravelOnTip"
+                        availableSeats:
+                          required: true
+                          type: number
+                          example: 20
+                        departureDateTime:
+                          required: true
+                          type: string
+                          example: "2019-04-30T16:41:41"
+                        travelRoute:
+                          required: true
+                          type: object
+                          properties:
+                            originLocation:
+                              required: true
+                              type: object
+                              properties:
+                                locationCode:
+                                  required: true
+                                  type: string
+                                  example: "BEN-SG"
+                                locationDesc:
+                                  required: true
+                                  type: string
+                                  example: "Beauna Vista Singapore"
+                            destinationLocation:
+                              required: true
+                              type: object
+                              properties:
+                                locationCode:
+                                  required: true
+                                  type: string
+                                  example: "KLG-MY"
+                                locationDesc:
+                                  required: true
+                                  type: string
+                                  example: "Klang Malaysia"
+                example:
+                  {
+                    "departureSchedules": [
+                      {
+                        "companyName": "TravelOnTip",
+                        "availableSeats": 20,
+                        "departureDateTime": "2019-04-30T16:41:41",
+                        "travelRoute": {
+                          "originLocation": {
+                            "locationCode": "BEN-SG",
+                            "locationDesc": "Beauna Vista Singapore"
+                          },
+                          "destinationLocation": {
+                            "locationCode": "KLG-MY",
+                            "locationDesc": "Klang Malaysia"
+                          }
+                        }
+                      },
+                      {
+                        "companyName": "FastGo",
+                        "availableSeats": 30,
+                        "departureDateTime": "2019-04-30T18:41:41",
+                        "travelRoute": {
+                          "originLocation": {
+                            "locationCode": "BL-SG",
+                            "locationDesc": "Beauna Vista Singapore"
+                          },
+                          "destinationLocation": {
+                            "locationCode": "KLG-MY",
+                            "locationDesc": "Klang Malaysia"
+                          }
+                        }
+                      }
+                    ]
+                  }
+
+          400:
+            body:
+              application/json:
+                type: object
+                properties:
+                  status:
+                    required: true
+                    type: number
+                    example: 400
+                  message:
+                    required: true
+                    type: string
+                    example: "Error Message"
+                example:
+                  {
+                    "status": 400,
+                    "message": "Bad Request"
+                  }
+
+          404:
+            body:
+              application/json:
+                type: object
+                properties:
+                  status:
+                    required: true
+                    type: number
+                    example: 404
+                  message:
+                    required: true
+                    type: string
+                    example: "Error Message"
+                example:
+                  {
+                    "status": 404,
+                    "message": "Page not found"
+                  }
+
+          500:
+            body:
+              application/json:
+                type: object
+                properties:
+                  status:
+                    required: true
+                    type: number
+                    example: 500
+                  message:
+                    required: true
+                    type: string
+                    example: "Error Message"
+                example:
+                  {
+                    "status": 500,
+                    "message": "Critical error"
+                  }
