@@ -13,9 +13,9 @@ else:
 def check_palindrome(name):
     
 
-    reversed_name = name[::-1]
+    revr_name = name[::-1]
 
-    if name == reversed_name:
+    if name == revr_name:
         print("its palindrome")
 
     else:
